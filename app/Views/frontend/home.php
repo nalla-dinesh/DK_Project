@@ -9,12 +9,14 @@ $slideCount = is_array($sliders ?? null) ? count($sliders) : 0;
 $packCount  = max((int) ($totalProducts ?? 0), is_array($products ?? null) ? count($products) : 0);
 ?>
 
-<!-- Hero Slider 2.0 (Dynamic from sliders table — uncropped, manual navigation) -->
+<!-- Hero Slider 2.0 (Dynamic from sliders table — uncropped + auto-play) -->
 <?php if ($slideCount > 0): ?>
 <section class="hero-carousel" aria-label="Featured highlights">
   <div id="homeHeroCarousel"
        class="carousel slide carousel-fade"
-       data-bs-ride="false"
+       data-bs-ride="carousel"
+       data-bs-interval="4000"
+       data-bs-pause="false"
        data-bs-touch="true">
 
     <div class="carousel-inner">
@@ -109,7 +111,7 @@ $packCount  = max((int) ($totalProducts ?? 0), is_array($products ?? null) ? cou
         <span class="hero-nav-btn"><i class="bi bi-chevron-right"></i></span>
       </button>
 
-      <!-- Manual indicator dock + slide counter (no auto-play) -->
+      <!-- Progress-bar indicator dock + Play/Pause -->
       <div class="hero-controls-dock">
         <div class="carousel-indicators hero-indicators m-0 position-static">
           <?php foreach ($sliders as $i => $s): ?>
@@ -119,11 +121,15 @@ $packCount  = max((int) ($totalProducts ?? 0), is_array($products ?? null) ? cou
                     class="<?= $i === 0 ? 'active' : '' ?>"
                     <?= $i === 0 ? 'aria-current="true"' : '' ?>
                     aria-label="Slide <?= $i + 1 ?>">
+              <span class="indicator-fill"></span>
             </button>
           <?php endforeach; ?>
         </div>
         <span class="hero-dock-sep" aria-hidden="true"></span>
         <span class="hero-slide-counter" id="heroSlideCounter">01 / <?= str_pad((string) $slideCount, 2, '0', STR_PAD_LEFT) ?></span>
+        <button type="button" class="hero-play-btn" id="heroTogglePlay" aria-label="Pause slideshow" title="Pause slideshow">
+          <i class="bi bi-pause-fill"></i>
+        </button>
       </div>
     <?php endif; ?>
   </div>
@@ -139,7 +145,7 @@ $packCount  = max((int) ($totalProducts ?? 0), is_array($products ?? null) ? cou
           <div class="feature-strip-icon"><i class="bi bi-cup-straw"></i></div>
           <div>
             <div class="feature-strip-title">Multiple Pack Sizes</div>
-            <div class="feature-strip-sub">300 ml to 20 L Range</div>
+            <div class="feature-strip-sub">250 ml to 2 L Range</div>
           </div>
         </div>
         <div class="col-md-6 col-lg-3 feature-strip-item">

@@ -5,20 +5,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title><?= esc($pageTitle ?? ($settings['site_name'] ?? 'SHHIMMERSIP AQUA')) ?></title>
   <meta name="description" content="<?= esc($metaDesc ?? ($settings['description'] ?? '')) ?>">
-  <meta name="theme-color" content="#0b2559" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#0a1228" media="(prefers-color-scheme: dark)">
-  <!-- Apply saved/system theme before first paint to avoid a flash of the wrong theme -->
-  <script>
-    (function () {
-      try {
-        var saved = localStorage.getItem('shhimmersip-theme');
-        var theme = saved || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
-        var root = document.documentElement;
-        root.dataset.bsTheme = theme;
-        root.dataset.theme = theme;
-      } catch (e) {}
-    })();
-  </script>
   <?php if (! empty($settings['favicon'])): ?>
     <link rel="icon" type="image/png" href="<?= esc(base_url('uploads/branding/' . $settings['favicon']), 'attr') ?>">
   <?php else: ?>
@@ -93,9 +79,6 @@ $socials    = [
       </ul>
 
       <div class="d-flex align-items-center gap-2 gap-xl-3 mt-3 mt-lg-0">
-        <button type="button" id="themeToggleBtn" class="theme-toggle-btn" aria-label="Switch to dark theme" title="Switch to dark theme">
-          <i class="bi bi-moon-stars-fill"></i>
-        </button>
         <?php if (! empty($settings['phone'])): ?>
           <a href="tel:<?= esc($phoneClean, 'attr') ?>" class="nav-phone d-none d-xl-inline-flex align-items-center gap-2" title="Customer Care">
             <span class="nav-phone-dot"><i class="bi bi-telephone-fill"></i></span>
