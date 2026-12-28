@@ -1,0 +1,8 @@
+# Optional: Only use if your cPanel shared host CANNOT set DocumentRoot to /public.
+# Best practice is to point the domain's document root directly to the "public" folder.
+# If your host forces public_html as root, rename this file to ".htaccess" inside root.
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteRule ^$ public/ [L]
+    RewriteRule (.*) public/$1 [L]
+</IfModule>

@@ -1,0 +1,33 @@
+# Environment & secrets
+.env
+.env.local
+.env.*.local
+
+# Composer & IDE
+/vendor/
+/.idea/
+/.vscode/
+*.sublime-*
+
+# CI4 writable runtime files (keep directory structure)
+writable/cache/*
+!writable/cache/index.html
+!writable/cache/.htaccess
+writable/debugbar/*
+!writable/debugbar/index.html
+!writable/debugbar/.htaccess
+writable/logs/*
+!writable/logs/index.html
+!writable/logs/.htaccess
+writable/session/*
+!writable/session/index.html
+!writable/session/.htaccess
+writable/uploads/*
+!writable/uploads/index.html
+!writable/uploads/.htaccess
+writable/database/*.sqlite*
+writable/database/*.db
+
+# OS files
+.DS_Store
+Thumbs.db

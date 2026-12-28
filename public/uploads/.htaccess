@@ -1,0 +1,15 @@
+# Disable directory browsing and block script execution inside uploads
+# Note: If a strict shared host returns HTTP 500 for uploaded images, comment out the Options line below.
+Options -Indexes -ExecCGI
+<FilesMatch "\.(?i:php|phtml|php3|php4|php5|php7|php8|phar|pl|py|cgi|sh|exe|svg|svgz|html|htm|js)$">
+    <IfModule mod_authz_core.c>
+        Require all denied
+    </IfModule>
+    <IfModule !mod_authz_core.c>
+        Order allow,deny
+        Deny from all
+    </IfModule>
+</FilesMatch>
+<IfModule mod_headers.c>
+    Header set X-Content-Type-Options "nosniff"
+</IfModule>
