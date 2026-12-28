@@ -22,36 +22,25 @@ $(function () {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   });
 
-  // 2. Hero Carousel — Guaranteed auto-play, counter, progress bar & Play/Pause
+  // 2. Hero Carousel — Manual navigation only (no auto-slide): counter + indicators
   var heroEl = document.getElementById('homeHeroCarousel');
   if (heroEl && typeof bootstrap !== 'undefined' && bootstrap.Carousel) {
     var totalSlides = heroEl.querySelectorAll('.carousel-item').length;
-    var intervalMs = parseInt(heroEl.getAttribute('data-bs-interval'), 10) || 4000;
-    heroEl.style.setProperty('--hero-interval', intervalMs + 'ms');
 
     if (totalSlides > 1) {
-      var heroCarousel = bootstrap.Carousel.getOrCreateInstance(heroEl, {
-        interval: intervalMs,
-        ride: 'carousel',
-        pause: false,
+      // ride:false + no interval => carousel only moves on user action
+      bootstrap.Carousel.getOrCreateInstance(heroEl, {
+        interval: false,
+        ride: false,
+        pause: true,
         wrap: true,
         touch: true
       });
 
-      var isPaused = false;
       var $counter = $('#heroSlideCounter');
-      var $toggleBtn = $('#heroTogglePlay');
 
       function pad2(n) {
         return n < 10 ? '0' + n : String(n);
-      }
-
-      function restartActiveIndicator() {
-        var fill = heroEl.querySelector('.hero-indicators .active .indicator-fill');
-        if (!fill) return;
-        fill.style.animation = 'none';
-        void fill.offsetWidth;
-        fill.style.animation = '';
       }
 
       heroEl.addEventListener('slide.bs.carousel', function (ev) {
@@ -59,29 +48,6 @@ $(function () {
           $counter.text(pad2(ev.to + 1) + ' / ' + pad2(totalSlides));
         }
       });
-
-      heroEl.addEventListener('slid.bs.carousel', function () {
-        restartActiveIndicator();
-      });
-
-      $toggleBtn.on('click', function () {
-        isPaused = !isPaused;
-        $(heroEl).toggleClass('is-paused', isPaused);
-        if (isPaused) {
-          heroCarousel.pause();
-          $toggleBtn.attr({ 'aria-label': 'Play slideshow', title: 'Play slideshow' })
-            .html('<i class="bi bi-play-fill"></i>');
-        } else {
-          heroCarousel.cycle();
-          restartActiveIndicator();
-          $toggleBtn.attr({ 'aria-label': 'Pause slideshow', title: 'Pause slideshow' })
-            .html('<i class="bi bi-pause-fill"></i>');
-        }
-      });
-
-      // Kick off cycling immediately (even when pointer hovers over the hero)
-      heroCarousel.cycle();
-      restartActiveIndicator();
     }
 
     // 3. Smart Hero Image Fit (prevents vertical zoom/cropping on desktop)
@@ -258,5 +224,34 @@ $(function () {
   // 12. Re-open Quick Enquiry modal automatically if server returned validation errors for it
   if ($('#quickEnquiryModal[data-auto-open="1"]').length) {
     bootstrap.Modal.getOrCreateInstance(document.getElementById('quickEnquiryModal')).show();
+  }
+
+  // 13. Theme toggle (Light / Dark) — persisted, respects system preference by default
+  var themeBtn = document.getElementById('themeToggleBtn');
+  if (themeBtn) {
+    var root = document.documentElement;
+
+    function currentTheme() {
+      return root.dataset.bsTheme === 'dark' ? 'dark' : 'light';
+    }
+
+    function applyTheme(theme) {
+      root.dataset.bsTheme = theme;
+      root.dataset.theme = theme;
+      var icon = themeBtn.querySelector('i');
+      if (icon) {
+        icon.className = theme === 'dark' ? 'bi bi-sun-fill' : 'bi bi-moon-stars-fill';
+      }
+      themeBtn.setAttribute('aria-label', theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme');
+      themeBtn.title = theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme';
+    }
+
+    themeBtn.addEventListener('click', function () {
+      var next = currentTheme() === 'dark' ? 'light' : 'dark';
+      try { localStorage.setItem('shhimmersip-theme', next); } catch (e) {}
+      applyTheme(next);
+    });
+
+    applyTheme(currentTheme());
   }
 });
