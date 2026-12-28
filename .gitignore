@@ -27,6 +27,8 @@ writable/uploads/*
 !writable/uploads/.htaccess
 writable/database/*.sqlite*
 writable/database/*.db
+writable/*.sqlite*
+writable/*.db
 
 # OS files
 .DS_Store
